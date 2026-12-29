@@ -12,9 +12,17 @@
     (function () {
       var match = window.location.pathname.match(/^\/linden\/invite\/([^/]+)\/?$/);
       window.lindenInviteCode = null;
+      window.lindenProfileUsername = null;
       if (match && /^[A-Za-z0-9]+$/.test(match[1])) {
         window.lindenInviteCode = match[1].toUpperCase();
         document.documentElement.className = "has-invite";
+        return;
+      }
+      // Shareable profile links: /linden/u/<username> (and /u/<username>).
+      var profile = window.location.pathname.match(/^\/(?:linden\/)?u\/([^/]+)\/?$/);
+      if (profile && /^[a-z0-9_]{3,20}$/i.test(profile[1])) {
+        window.lindenProfileUsername = profile[1].toLowerCase();
+        document.documentElement.className = "has-profile";
       }
     })();
   </script>
@@ -33,7 +41,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       color: #101828;
     }
-    #invite { display: none; }
+    #invite, #profile { display: none; }
     #not-found {
       max-width: 800px;
       margin: 0 auto;
@@ -42,8 +50,8 @@
     }
     #not-found h1 { margin-top: 24px; }
     #not-found a { color: #1D4ED8; }
-    html.has-invite { background: #F3F7FC; }
-    html.has-invite body {
+    html.has-invite, html.has-profile { background: #F3F7FC; }
+    html.has-invite body, html.has-profile body {
       min-height: 100vh;
       min-height: 100svh;
       display: flex;
@@ -55,7 +63,82 @@
       -webkit-font-smoothing: antialiased;
     }
     html.has-invite #invite { display: block; width: 100%; max-width: 440px; }
-    html.has-invite #not-found { display: none; }
+    html.has-invite #not-found, html.has-profile #not-found { display: none; }
+    html.has-profile #profile { display: block; width: 100%; max-width: 440px; }
+    .profile-hero { padding-bottom: 58px; }
+    .profile-hero .brand { margin-bottom: 22px; }
+    .profile-hero h1 {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      font-size: clamp(28px, 6.6vw, 36px);
+      line-height: 1.15;
+      letter-spacing: -0.8px;
+      font-weight: 700;
+      text-wrap: balance;
+    }
+    .profile-avatar {
+      position: relative;
+      z-index: 2;
+      width: 96px;
+      height: 96px;
+      margin: -48px auto 0;
+      border-radius: 50%;
+      padding: 4px;
+      background: conic-gradient(from 210deg, #93C5FD, #3B82F6, #1D4ED8, #60A5FA, #93C5FD);
+      box-shadow: 0 10px 28px rgba(29, 78, 216, .25);
+    }
+    .profile-avatar span {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 3px solid #fff;
+      background: linear-gradient(145deg, #EFF6FF, #DBEAFE);
+      color: #1D4ED8;
+      font-size: 38px;
+      font-weight: 700;
+      letter-spacing: -1px;
+      text-transform: uppercase;
+    }
+    .profile-content { padding-top: 16px; }
+    #profile-handle {
+      margin: 0;
+      color: #101828;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      direction: ltr;
+      unicode-bidi: isolate;
+      overflow-wrap: anywhere;
+    }
+    .profile-sub { margin: 6px 0 22px; color: #52627a; font-size: 15px; line-height: 1.5; }
+    .profile-sub strong { color: #1D4ED8; font-weight: 600; direction: ltr; unicode-bidi: isolate; }
+    #profile-username {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 19px;
+      font-weight: 700;
+      color: #172b4d;
+      user-select: all;
+      overflow-wrap: anywhere;
+      direction: ltr;
+      unicode-bidi: isolate;
+      text-align: left;
+    }
+    .secure-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 18px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #EFF6FF;
+      color: #1D4ED8;
+      font-size: 13px;
+      font-weight: 600;
+    }
     .card {
       overflow: hidden;
       background: #fff;
@@ -230,6 +313,40 @@
     </footer>
   </main>
 
+  <main id="profile">
+    <div class="card">
+      <header class="hero profile-hero">
+        <a class="brand" href="/linden/" aria-label="Linden home">
+          <img src="/linden/invite-icon.png" width="48" height="48" alt="" />
+          <span class="wordmark">linden</span>
+        </a>
+        <h1 id="profile-title">Connect on Linden</h1>
+      </header>
+      <div class="profile-avatar" aria-hidden="true"><span id="profile-initial"></span></div>
+      <div class="content profile-content">
+        <p id="profile-handle"></p>
+        <p class="profile-sub">Message <strong id="profile-handle-inline"></strong> with private, end-to-end encrypted chats and calls.</p>
+        <p id="profile-android-status" class="hint" style="margin: 0 0 18px" hidden>Opening Linden… If the app doesn't open, we'll take you to Google Play.</p>
+        <p class="code-label" id="profile-username-label">Linden username</p>
+        <div class="code-box">
+          <span id="profile-username" aria-labelledby="profile-username-label profile-username"></span>
+          <button class="copy" id="profile-copy" type="button">Copy username</button>
+        </div>
+        <div class="actions">
+          <a class="btn primary" id="profile-open-app" hidden>Open in Linden</a>
+          <a class="btn primary" id="profile-play" href="https://play.google.com/store/apps/details?id=app.linden.mobile">Get Linden on Google Play</a>
+        </div>
+        <p class="hint" id="profile-hint">Install Linden, then search for this username to start chatting.</p>
+        <p class="hint" id="profile-copy-status" role="status" aria-live="polite" hidden></p>
+        <span class="secure-pill">🔒 End-to-end encrypted</span>
+        <p class="ios-note" id="profile-ios-note">Linden for iOS is coming soon.</p>
+      </div>
+    </div>
+    <footer>
+      <a href="/linden/">About Linden</a><span aria-hidden="true">·</span><a href="/linden/privacy/">Privacy Policy</a>
+    </footer>
+  </main>
+
   <script>
     (function () {
       var code = window.lindenInviteCode;
@@ -332,6 +449,133 @@
 
       // Avoid redirecting again automatically if the visitor returns from Google Play.
       var storageKey = "linden-invite-opened-" + code;
+      var attempted = false;
+      try {
+        attempted = window.sessionStorage.getItem(storageKey) === "1";
+        window.sessionStorage.setItem(storageKey, "1");
+      } catch (e) {}
+      if (attempted) {
+        cancelFallback();
+        return;
+      }
+      tryOpenApp();
+      window.location.href = appUrl;
+    })();
+  </script>
+  <script>
+    (function () {
+      var username = window.lindenProfileUsername;
+      if (typeof username !== "string" || !/^[a-z0-9_]{3,20}$/.test(username)) return;
+
+      var get = function (id) { return document.getElementById(id); };
+      var handle = "@" + username;
+      var appUrl = "linden://u/" + encodeURIComponent(username);
+      var playUrl = "https://play.google.com/store/apps/details?id=app.linden.mobile";
+      var ua = navigator.userAgent;
+      var android = /Android/i.test(ua);
+      var ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+      document.title = handle + " on Linden";
+      document.querySelector('link[rel="icon"]').href = "/linden/invite-icon.png";
+      get("profile-title").textContent = "Connect with " + handle;
+      get("profile-initial").textContent = (username.replace(/[^a-z0-9]/g, "").charAt(0) || "@");
+      get("profile-handle").textContent = handle;
+      get("profile-handle-inline").textContent = handle;
+      get("profile-username").textContent = handle;
+      get("profile-open-app").href = appUrl;
+
+      if (android || ios) {
+        // A custom scheme can't be detected on iOS, so iPhone visitors get a button instead of an automatic attempt.
+        get("profile-open-app").hidden = false;
+        get("profile-play").className = "btn secondary";
+      }
+      if (android) {
+        get("profile-android-status").hidden = false;
+        get("profile-ios-note").hidden = true;
+        get("profile-hint").textContent = "Already have Linden? It opens straight to this profile.";
+      } else if (ios) {
+        get("profile-hint").textContent = "Have Linden on this device? Tap Open in Linden. Otherwise copy the username and search for it in Linden on Android.";
+      } else {
+        get("profile-hint").textContent = "Copy the username, then search for it in Linden on your phone.";
+      }
+
+      var copyTimer;
+      function fallbackCopy() {
+        var area = document.createElement("textarea");
+        area.value = handle;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        var copied = false;
+        try { copied = document.execCommand("copy"); } catch (e) { copied = false; }
+        document.body.removeChild(area);
+        get("profile-copy").focus();
+        return copied;
+      }
+      function reportCopy(copied) {
+        clearTimeout(copyTimer);
+        get("profile-copy").textContent = copied ? "Copied!" : "Copy username";
+        get("profile-copy-status").textContent = copied ? "Username copied." : "Couldn't copy automatically. Select the username and copy it manually.";
+        get("profile-copy-status").hidden = false;
+        copyTimer = setTimeout(function () {
+          get("profile-copy").textContent = "Copy username";
+          get("profile-copy-status").hidden = true;
+        }, 3500);
+      }
+      get("profile-copy").addEventListener("click", function () {
+        if (navigator.clipboard && window.isSecureContext && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(handle).then(function () {
+            reportCopy(true);
+          }, function () {
+            reportCopy(fallbackCopy());
+          });
+        } else {
+          reportCopy(fallbackCopy());
+        }
+      });
+
+      if (!android) return;
+
+      var timer = null;
+      var active = false;
+      function cancelFallback() {
+        active = false;
+        clearTimeout(timer);
+        timer = null;
+        get("profile-android-status").textContent = "Open Linden, or download it from Google Play.";
+      }
+      function tryOpenApp() {
+        clearTimeout(timer);
+        active = true;
+        get("profile-android-status").textContent = "Opening Linden… If the app doesn't open, we'll take you to Google Play.";
+        timer = setTimeout(function () {
+          if (!active) return;
+          if (document.hidden) {
+            cancelFallback();
+            return;
+          }
+          active = false;
+          window.location.replace(playUrl);
+        }, 1800);
+      }
+
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden && active) cancelFallback();
+      });
+      window.addEventListener("pagehide", function () {
+        if (active) cancelFallback();
+      });
+      window.addEventListener("pageshow", function (event) {
+        if (event.persisted) cancelFallback();
+      });
+      get("profile-play").addEventListener("click", cancelFallback);
+      get("profile-copy").addEventListener("click", cancelFallback);
+      get("profile-open-app").addEventListener("click", tryOpenApp);
+
+      // Avoid redirecting again automatically if the visitor returns from Google Play.
+      var storageKey = "linden-profile-opened-" + username;
       var attempted = false;
       try {
         attempted = window.sessionStorage.getItem(storageKey) === "1";
