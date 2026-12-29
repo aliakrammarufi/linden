@@ -88,15 +88,15 @@
       background: conic-gradient(from 210deg, #93C5FD, #3B82F6, #1D4ED8, #60A5FA, #93C5FD);
       box-shadow: 0 10px 28px rgba(29, 78, 216, .25);
     }
-    /* Linden's Founder: a thin polished-gold ring and a slim metallic .den capsule replace the plain @username. */
+    /* Linden's Founder: a thin polished-sapphire ring and a slim metallic .den capsule replace the plain @username. */
     html.is-founder .profile-avatar {
       padding: 2.5px;
-      /* Angular bronze, gold and pale-champagne bands catch light like turned metal (light from the upper left). */
-      background: conic-gradient(from 0deg, #F6E7B8 0deg, #C9A24A 35deg, #7A5A2B 80deg, #B88D3E 125deg, #F1DC9F 160deg,
-        #C9A24A 200deg, #7A5A2B 245deg, #A87F35 290deg, #EBD394 325deg, #F6E7B8 360deg);
+      /* Angular navy, sapphire and ice-blue bands catch light like turned metal (light from the upper left). */
+      background: conic-gradient(from 0deg, #93C5FD 0deg, #3B82F6 35deg, #1E3A8A 80deg, #1D4ED8 125deg, #60A5FA 160deg,
+        #2563EB 200deg, #1E3A8A 245deg, #1D4ED8 290deg, #93C5FD 325deg, #93C5FD 360deg);
       box-shadow: none;
     }
-    html.is-founder .profile-avatar span { border: 1px solid rgba(110, 79, 34, .6); }
+    html.is-founder .profile-avatar span { border: 1px solid rgba(23, 37, 84, .55); }
     html.is-founder .profile-avatar::before,
     html.is-founder .profile-avatar::after {
       content: "";
@@ -113,7 +113,7 @@
     }
     /* A soft glint that travels once around the ring every ~6.5s. */
     html.is-founder .profile-avatar::after {
-      background: conic-gradient(from 0deg, transparent 0deg, rgba(255, 255, 255, .95) 22deg, transparent 44deg);
+      background: conic-gradient(from 0deg, transparent 0deg, rgba(239, 246, 255, .95) 22deg, transparent 44deg);
       opacity: 0;
       animation: founder-glint 6.5s cubic-bezier(.45, 0, .55, 1) infinite;
     }
@@ -136,11 +136,11 @@
       /* 1px polished hairline: bright and dark segments under a near-white fill. */
       border: 1px solid transparent;
       background:
-        linear-gradient(#FDFBF5, #FDFBF5) padding-box,
-        linear-gradient(100deg, #8A6630 0%, #E3C77A 20%, #A87F35 38%, #F1DC9F 55%, #8E6A2E 72%, #D4AF5C 88%, #8A6630 100%) border-box;
+        linear-gradient(#F8FAFF, #F8FAFF) padding-box,
+        linear-gradient(100deg, #1E3A8A 0%, #93C5FD 20%, #2563EB 38%, #BFDBFE 55%, #1D4ED8 72%, #60A5FA 88%, #1E3A8A 100%) border-box;
       overflow: hidden;
       isolation: isolate;
-      color: #86652A;
+      color: #1D4ED8;
       font-size: 15px;
       font-weight: 500;
       letter-spacing: .35px;
@@ -155,12 +155,32 @@
       bottom: -30px;
       left: 0;
       width: 48px;
-      background: linear-gradient(90deg, rgba(255, 244, 214, 0), rgba(255, 244, 214, .7), rgba(255, 244, 214, 0));
+      background: linear-gradient(90deg, rgba(219, 234, 254, 0), rgba(219, 234, 254, .85), rgba(219, 234, 254, 0));
       transform: translateX(-90px) rotate(20deg);
       animation: founder-shine 5.4s cubic-bezier(.45, 0, .55, 1) infinite;
       pointer-events: none;
     }
     .founder-den svg { flex: none; display: block; }
+    .founder-capsule { position: relative; display: inline-flex; }
+    .founder-capsule .founder-seal {
+      position: absolute;
+      top: 50%;
+      left: calc(100% + 6px);
+      transform: translateY(-50%);
+      width: 19px;
+      height: 19px;
+      display: block;
+    }
+    .founder-caption {
+      margin: 7px 0 0;
+      color: #1D4ED8;
+      font-size: 13px;
+      line-height: 16px;
+      font-weight: 500;
+      letter-spacing: .6px;
+      text-align: center;
+    }
+    html.is-founder .profile-sub { margin-top: 12px; }
     @keyframes founder-shine {
       0%, 66% { transform: translateX(-90px) rotate(20deg); }
       100% { transform: translateX(260px) rotate(20deg); }
@@ -548,7 +568,7 @@
       if (typeof username !== "string" || !/^[a-z0-9_]{3,20}$/.test(username)) return;
 
       var get = function (id) { return document.getElementById(id); };
-      // Display-only: the current public username of Linden's Founder, shown as their gold .den name.
+      // Display-only: the current public username of Linden's Founder, shown as their sapphire .den name.
       var FOUNDER_USERNAME = "omarmarufi";
       var founder = username === FOUNDER_USERNAME;
       // Linden search accepts name.den, so the Founder's copy box holds the .den name.
@@ -565,10 +585,10 @@
       get("profile-initial").textContent = (username.replace(/[^a-z0-9]/g, "").charAt(0) || "@");
       if (founder) {
         document.documentElement.classList.add("is-founder");
-        // Thin-line diamond in polished gold, about 1px stroke, matching the app's Founder capsule.
+        // Thin-line diamond in polished sapphire, about 1px stroke, matching the app's Founder capsule.
         var gem = '<svg width="13" height="13" viewBox="0 -0.6 24 24" aria-hidden="true" fill="none" stroke="url(#founder-gem)" stroke-linejoin="round">' +
-          '<defs><linearGradient id="founder-gem" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6E4F22"/>' +
-          '<stop offset=".4" stop-color="#B88D3E"/><stop offset=".6" stop-color="#C9A24A"/><stop offset="1" stop-color="#7A5A2B"/></linearGradient></defs>' +
+          '<defs><linearGradient id="founder-gem" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1E3A8A"/>' +
+          '<stop offset=".4" stop-color="#1D4ED8"/><stop offset=".6" stop-color="#2563EB"/><stop offset="1" stop-color="#1E40AF"/></linearGradient></defs>' +
           '<path d="M7 4H17L21.5 9.5L12 20.5L2.5 9.5Z" stroke-width="1.9"/>' +
           '<path d="M2.5 9.5H21.5M9.5 4L8 9.5L12 20.5L16 9.5L14.5 4" stroke-width="1.35" stroke-linecap="round" opacity=".8"/></svg>';
         var pill = document.createElement("span");
@@ -577,8 +597,16 @@
         var label = document.createElement("span");
         label.textContent = handle;
         pill.appendChild(label);
+        var capsule = document.createElement("span");
+        capsule.className = "founder-capsule";
+        capsule.appendChild(pill);
+        capsule.insertAdjacentHTML("beforeend", '<svg class="founder-seal" width="19" height="19" viewBox="0 0 24 24" role="img" aria-label="Verified on Linden"><defs><linearGradient id="founder-seal-fill" x1=".15" y1=".05" x2=".85" y2=".95"><stop offset="0" stop-color="#3B82F6"/><stop offset=".45" stop-color="#2F6BEA"/><stop offset="1" stop-color="#1D4ED8"/></linearGradient><radialGradient id="founder-seal-sheen" cx=".25" cy=".2" r=".4" fx=".25" fy=".2"><stop offset="0" stop-color="#BFDBFE" stop-opacity=".32"/><stop offset=".55" stop-color="#BFDBFE" stop-opacity=".096"/><stop offset="1" stop-color="#BFDBFE" stop-opacity="0"/></radialGradient></defs><path d="M9.548 2.849A2.55 2.55 0 0 1 14.452 2.849A2.55 2.55 0 0 1 18.699 5.301A2.55 2.55 0 0 1 21.151 9.548A2.55 2.55 0 0 1 21.151 14.452A2.55 2.55 0 0 1 18.699 18.699A2.55 2.55 0 0 1 14.452 21.151A2.55 2.55 0 0 1 9.548 21.151A2.55 2.55 0 0 1 5.301 18.699A2.55 2.55 0 0 1 2.849 14.452A2.55 2.55 0 0 1 2.849 9.548A2.55 2.55 0 0 1 5.301 5.301A2.55 2.55 0 0 1 9.548 2.849Z" fill="url(#founder-seal-fill)" stroke="#1E40AF" stroke-opacity=".45" stroke-width=".55" stroke-linejoin="round"/><path d="M9.548 2.849A2.55 2.55 0 0 1 14.452 2.849A2.55 2.55 0 0 1 18.699 5.301A2.55 2.55 0 0 1 21.151 9.548A2.55 2.55 0 0 1 21.151 14.452A2.55 2.55 0 0 1 18.699 18.699A2.55 2.55 0 0 1 14.452 21.151A2.55 2.55 0 0 1 9.548 21.151A2.55 2.55 0 0 1 5.301 18.699A2.55 2.55 0 0 1 2.849 14.452A2.55 2.55 0 0 1 2.849 9.548A2.55 2.55 0 0 1 5.301 5.301A2.55 2.55 0 0 1 9.548 2.849Z" fill="url(#founder-seal-sheen)"/><circle cx="12" cy="12" r="8.25" fill="none" stroke="#DBEAFE" stroke-opacity=".32" stroke-width=".55"/><path d="M7.8 12.45L10.15 14.75Q10.6 15.2 11.05 14.75L16.2 9.6" transform="translate(0 .45)" fill="none" stroke="#1E3A8A" stroke-opacity=".35" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.8 12.45L10.15 14.75Q10.6 15.2 11.05 14.75L16.2 9.6" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>');
         get("profile-handle").textContent = "";
-        get("profile-handle").appendChild(pill);
+        get("profile-handle").appendChild(capsule);
+        var caption = document.createElement("p");
+        caption.className = "founder-caption";
+        caption.textContent = "Founder of Linden";
+        get("profile-handle").insertAdjacentElement("afterend", caption);
       } else {
         get("profile-handle").textContent = handle;
       }
