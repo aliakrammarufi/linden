@@ -88,10 +88,40 @@
       background: conic-gradient(from 210deg, #93C5FD, #3B82F6, #1D4ED8, #60A5FA, #93C5FD);
       box-shadow: 0 10px 28px rgba(29, 78, 216, .25);
     }
-    /* Linden's Founder: a solid metallic gold .den capsule replaces the plain @username. */
+    /* Linden's Founder: a thin polished-gold ring and a slim metallic .den capsule replace the plain @username. */
     html.is-founder .profile-avatar {
-      background: conic-gradient(from 210deg, #FFF2B2, #F5C542, #D4A017, #B47B08, #F5C542, #FFF2B2);
-      box-shadow: 0 10px 28px rgba(180, 123, 8, .22);
+      padding: 2.5px;
+      /* Angular bronze, gold and pale-champagne bands catch light like turned metal (light from the upper left). */
+      background: conic-gradient(from 0deg, #F6E7B8 0deg, #C9A24A 35deg, #7A5A2B 80deg, #B88D3E 125deg, #F1DC9F 160deg,
+        #C9A24A 200deg, #7A5A2B 245deg, #A87F35 290deg, #EBD394 325deg, #F6E7B8 360deg);
+      box-shadow: none;
+    }
+    html.is-founder .profile-avatar span { border: 1px solid rgba(110, 79, 34, .6); }
+    html.is-founder .profile-avatar::before,
+    html.is-founder .profile-avatar::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      pointer-events: none;
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2.5px));
+      mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2.5px));
+    }
+    /* Fine specular streak where the light lands. */
+    html.is-founder .profile-avatar::before {
+      background: conic-gradient(from 0deg, transparent 290deg, rgba(255, 255, 255, .85) 316deg, transparent 342deg);
+    }
+    /* A soft glint that travels once around the ring every ~6.5s. */
+    html.is-founder .profile-avatar::after {
+      background: conic-gradient(from 0deg, transparent 0deg, rgba(255, 255, 255, .95) 22deg, transparent 44deg);
+      opacity: 0;
+      animation: founder-glint 6.5s cubic-bezier(.45, 0, .55, 1) infinite;
+    }
+    @keyframes founder-glint {
+      0%, 64% { opacity: 0; transform: rotate(-60deg); }
+      70% { opacity: 1; }
+      94% { opacity: 1; }
+      100% { opacity: 0; transform: rotate(300deg); }
     }
     html.is-founder #profile-handle { display: flex; justify-content: center; }
     .founder-den {
@@ -100,63 +130,43 @@
       align-items: center;
       justify-content: center;
       gap: 7px;
-      height: 40px;
-      padding: 0 17px;
-      border-radius: 20px;
-      border: 1px solid #A8740A;
+      height: 30px;
+      padding: 0 14px;
+      border-radius: 15px;
+      /* 1px polished hairline: bright and dark segments under a near-white fill. */
+      border: 1px solid transparent;
+      background:
+        linear-gradient(#FDFBF5, #FDFBF5) padding-box,
+        linear-gradient(100deg, #8A6630 0%, #E3C77A 20%, #A87F35 38%, #F1DC9F 55%, #8E6A2E 72%, #D4AF5C 88%, #8A6630 100%) border-box;
       overflow: hidden;
       isolation: isolate;
-      background: linear-gradient(160deg, #FFE89A 0%, #F5C542 38%, #D4A017 78%, #B47B08 100%);
-      color: #3B2500;
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: 0.1px;
+      color: #86652A;
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: .35px;
       line-height: 1;
-      text-shadow: 0 0.5px 0 rgba(255, 246, 214, .6);
       direction: ltr;
       unicode-bidi: isolate;
-    }
-    .founder-den::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      border: 1px solid rgba(255, 248, 220, .55);
-      background: linear-gradient(rgba(255, 255, 255, .5), rgba(255, 255, 255, 0) 50%);
-      pointer-events: none;
-      z-index: -1;
     }
     .founder-den::after {
       content: "";
       position: absolute;
-      top: -40px;
-      bottom: -40px;
+      top: -30px;
+      bottom: -30px;
       left: 0;
-      width: 44px;
-      background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .75), rgba(255, 255, 255, 0));
-      transform: translateX(-80px) rotate(20deg);
-      animation: founder-shine 3.75s cubic-bezier(.65, 0, .35, 1) infinite;
+      width: 48px;
+      background: linear-gradient(90deg, rgba(255, 244, 214, 0), rgba(255, 244, 214, .7), rgba(255, 244, 214, 0));
+      transform: translateX(-90px) rotate(20deg);
+      animation: founder-shine 5.4s cubic-bezier(.45, 0, .55, 1) infinite;
       pointer-events: none;
     }
     .founder-den svg { flex: none; display: block; }
-    .founder-den .twinkle {
-      position: absolute;
-      left: 30px;
-      top: 4px;
-      opacity: 0;
-      animation: founder-twinkle 3.75s ease-in-out infinite;
-    }
     @keyframes founder-shine {
-      0%, 69% { transform: translateX(-80px) rotate(20deg); }
+      0%, 66% { transform: translateX(-90px) rotate(20deg); }
       100% { transform: translateX(260px) rotate(20deg); }
     }
-    @keyframes founder-twinkle {
-      0%, 70% { opacity: 0; transform: scale(.35) rotate(0deg); }
-      78% { opacity: 1; transform: scale(1.1) rotate(60deg); }
-      84%, 100% { opacity: 0; transform: scale(.35) rotate(0deg); }
-    }
     @media (prefers-reduced-motion: reduce) {
-      .founder-den::after, .founder-den .twinkle { animation: none; display: none; }
+      .founder-den::after, html.is-founder .profile-avatar::after { animation: none; display: none; }
     }
     .profile-avatar span {
       display: flex;
@@ -555,22 +565,18 @@
       get("profile-initial").textContent = (username.replace(/[^a-z0-9]/g, "").charAt(0) || "@");
       if (founder) {
         document.documentElement.classList.add("is-founder");
-        var gem = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">' +
-          '<polygon points="2,9 6.5,3.5 8.3,9" fill="#FFF8DC"/><polygon points="6.5,3.5 12,3.5 8.3,9" fill="#FDE7A0"/>' +
-          '<polygon points="12,3.5 15.7,9 8.3,9" fill="#FFFFFF"/><polygon points="12,3.5 17.5,3.5 15.7,9" fill="#FDE7A0"/>' +
-          '<polygon points="17.5,3.5 22,9 15.7,9" fill="#E9B93A"/><polygon points="2,9 8.3,9 12,20.5" fill="#F3CD5C"/>' +
-          '<polygon points="8.3,9 15.7,9 12,20.5" fill="#FFF3C4"/><polygon points="15.7,9 22,9 12,20.5" fill="#C98F12"/>' +
-          '<path d="M6.5,3.5 17.5,3.5 22,9 12,20.5 2,9Z" fill="none" stroke="#6B4500" stroke-width="1.3" stroke-linejoin="round"/>' +
-          '<path d="M2,9 22,9M6.5,3.5 8.3,9 12,3.5 15.7,9 17.5,3.5M8.3,9 12,20.5 15.7,9" fill="none" stroke="#6B4500" stroke-opacity=".55" stroke-width=".7"/></svg>';
-        var twinkle = '<svg class="twinkle" width="12" height="12" viewBox="-3.5 -3.5 7 7" aria-hidden="true">' +
-          '<path d="M0-3.4C.35-1 .99-.35 3.4 0 .99.35.35 1 0 3.4-.35 1-.99.35-3.4 0-.99-.35-.35-1 0-3.4Z" fill="#fff"/></svg>';
+        // Thin-line diamond in polished gold, about 1px stroke, matching the app's Founder capsule.
+        var gem = '<svg width="13" height="13" viewBox="0 -0.6 24 24" aria-hidden="true" fill="none" stroke="url(#founder-gem)" stroke-linejoin="round">' +
+          '<defs><linearGradient id="founder-gem" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6E4F22"/>' +
+          '<stop offset=".4" stop-color="#B88D3E"/><stop offset=".6" stop-color="#C9A24A"/><stop offset="1" stop-color="#7A5A2B"/></linearGradient></defs>' +
+          '<path d="M7 4H17L21.5 9.5L12 20.5L2.5 9.5Z" stroke-width="1.9"/>' +
+          '<path d="M2.5 9.5H21.5M9.5 4L8 9.5L12 20.5L16 9.5L14.5 4" stroke-width="1.35" stroke-linecap="round" opacity=".8"/></svg>';
         var pill = document.createElement("span");
         pill.className = "founder-den";
         pill.innerHTML = gem;
         var label = document.createElement("span");
         label.textContent = handle;
         pill.appendChild(label);
-        pill.insertAdjacentHTML("beforeend", twinkle);
         get("profile-handle").textContent = "";
         get("profile-handle").appendChild(pill);
       } else {
